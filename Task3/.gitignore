@@ -1,0 +1,21 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+.env
+
+# Python caching & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local datasets & large archives
+data/
+*.zip
+*.tar.gz
+*.tgz
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store

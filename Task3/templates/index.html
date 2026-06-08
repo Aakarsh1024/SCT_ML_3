@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVM Image Classifier | Cats & Dogs</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Sheets -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Card -->
+        <main class="classifier-card">
+            <!-- Logo / Brand -->
+            <header class="brand-header">
+                <i class="fa-solid fa-brain logo-icon"></i>
+                <div class="brand-info">
+                    <h1>SVM-Classifier</h1>
+                    <p>Support Vector Machine Vision Lab</p>
+                </div>
+            </header>
+
+            <!-- Status -->
+            <div class="model-status">
+                <span class="status-dot green"></span>
+                <span>SVM Model Ready</span>
+            </div>
+
+            <!-- Upload Zone -->
+            <section id="upload-panel" class="upload-panel">
+                <div class="dropzone" id="dropzone">
+                    <i class="fa-solid fa-cloud-arrow-up drop-icon animate-pulse"></i>
+                    <h2>Upload Image</h2>
+                    <p>Drag and drop your image here, or <span>browse files</span></p>
+                    <span class="file-limits">Supports JPG, JPEG, PNG</span>
+                    <input type="file" id="file-input" accept="image/*" style="display: none;">
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section id="loading-panel" class="loading-panel hidden">
+                <div class="spinner-container">
+                    <i class="fa-solid fa-circle-notch fa-spin spinner-icon"></i>
+                    <p>Analyzing image features...</p>
+                </div>
+            </section>
+
+            <!-- Results Panel -->
+            <section id="result-panel" class="result-panel hidden">
+                <div class="result-layout">
+                    <!-- Image Preview -->
+                    <div class="preview-box">
+                        <img id="vis-original" src="" alt="Uploaded Image">
+                    </div>
+
+                    <!-- Prediction details -->
+                    <div class="prediction-details">
+                        <div class="pred-label-container">
+                            <span class="pred-title">Detected Class</span>
+                            <h2 id="pred-class-badge" class="pred-badge">--</h2>
+                        </div>
+
+                        <!-- Circular Progress for Confidence -->
+                        <div class="confidence-ring-container">
+                            <svg class="progress-ring" width="100" height="100">
+                                <circle class="progress-ring__circle-bg" stroke="#334155" stroke-width="6" fill="transparent" r="42" cx="50" cy="50" />
+                                <circle class="progress-ring__circle" id="ring-confidence" stroke="var(--accent-blue)" stroke-width="6" fill="transparent" r="42" cx="50" cy="50" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+                            </svg>
+                            <div class="confidence-text">
+                                <span id="pred-confidence-text" class="percentage">--%</span>
+                                <span class="label">Confidence</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button id="btn-reset" class="btn btn-primary">
+                    <i class="fa-solid fa-rotate-left"></i> Classify Another Image
+                </button>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
